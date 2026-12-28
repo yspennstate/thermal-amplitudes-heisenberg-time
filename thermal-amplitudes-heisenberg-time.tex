@@ -1,0 +1,713 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What thermal amplitudes leave undetermined at the Heisenberg time},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\braket}[2]{\left\langle#1\middle|#2\right\rangle}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks
+\title{What thermal amplitudes leave undetermined\\at the Heisenberg time}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two laws of random spectra with the same thermal trace cumulants to all algebraic orders, the same power sums up to a growing degree and the same local limits. Their connected spectral form factors nevertheless differ at times of the order of the Heisenberg time. The levels move by a vanishing fraction of one spacing, and a Gram matrix gives the optimal cost: root mean square displacement of order $N^{-3/2}$ is necessary and sufficient at a fixed number of frequencies. For a pair built from the circular unitary ensemble, deciding from which law a single unknown Hamiltonian was drawn takes total evolution time of order exactly $N^{3/2}$. We also prescribe the fluctuation over a whole time window, and show that determinantal spectra with positive contraction kernels and sine kernel limits cannot be altered in this way.
+\end{abstract}
+
+\noindent\textit{Keywords:} spectral form factor; random matrices; determinantal point processes; Jackiw--Teitelboim gravity; quantum query complexity.\\
+\textit{MSC 2020:} 60B20, 60G55, 81P68, 81Q50.
+
+\section{Introduction}\label{s:intro}
+
+The spectral form factor of a chaotic quantum system first decreases, then grows linearly, and finally levels off at a plateau~\cite{Cotler}. The growth and the plateau appear at times proportional to the density of levels. Theories that describe spectra through an expansion in the inverse density, such as Jackiw--Teitelboim gravity in the formulation of Saad, Shenker and Stanford~\cite{SSS}, give amplitudes at fixed temperatures order by order. It is known that such an expansion does not by itself fix a completion: the matrix integral of~\cite{SSS} is one choice, and Johnson~\cite{Johnson} constructs another with the same perturbative expansion and different nonperturbative behaviour. On the other side, the plateau can be reached from the expansion in a suitable scaling of time and energy~\cite{SSYY,OS,BKY}, and field theoretic methods derive universal late time correlations from symmetry~\cite{AS}. These results concern particular models or particular limits. We ask what follows from the data alone, among all laws of real spectra.
+
+We prove that the thermal data at every fixed order, together with every local limit, do not determine the form factor at the Heisenberg time. The mechanism is elementary. A level displaced by much less than the mean spacing hardly affects a smooth function of the energy, but at a time proportional to the size it changes a phase by a small amount which adds coherently over all levels. The difficulty is to arrange the coherent addition at prescribed frequencies while leaving a growing number of moments exactly unchanged, and to know the smallest displacement that can do it.
+
+\subsection{A sharp consequence}
+
+\leavevmode\hypertarget{def:laws}{}\phantomsection\label{par:laws}%
+The following statement, proved in Section~\ref{s:detect}, turns the difference into a decision problem. An observer knows two laws of $N\times N$ Hermitian matrices. One of the laws is chosen by a fair coin and a single matrix $H$ is drawn from it. The observer may use $e^{itH}$, its inverse and controlled versions of both, with arbitrary auxiliary systems, gates that do not depend on $H$, and intermediate measurements. The cost is the sum of the absolute evolution times.
+
+\begin{theorem}[A sharp time separation]\label{intro:detect}
+There are two sequences of unitarily invariant probability laws on Hermitian matrices with spectrum in $[0,1]$, the first having the eigenvalues of the circular unitary ensemble measured in turns, with the following properties.
+\begin{enumerate}
+\item They admit a coupling with $\norm{H_1-H_0}_{\op}\le CN^{-3/2}$. The traces of all powers up to $\lceil\log^2N\rceil$ agree exactly on every draw. Their fixed temperature trace cumulants agree to all algebraic orders, and their weak local spectral limits at interior energies coincide.
+\item At time $2\pi N$ the connected form factors divided by $N$ tend to $1$ and to $1+64^2$ respectively.
+\item The total evolution time needed to decide which law was chosen, with average success probability at least $2/3$, is $\Theta(N^{3/2})$. The upper bound uses no information about the eigenvectors.
+\end{enumerate}
+\end{theorem}
+
+\leavevmode\hypertarget{def:theta}{}\phantomsection\label{par:theta}%
+Here $\Theta(f)$ denotes a quantity bounded above and below by positive constant multiples of $f$. In words, two families of matrices can look the same to every thermal measurement at a fixed order and to every local spectral statistic, and still be told apart, though only by evolving for a time of order $N^{3/2}$.
+
+The lower bound in part~(3) is the hybrid argument of Bennett, Bernstein, Brassard and Vazirani~\cite{BBBV} applied to the coupling, and the upper bound is amplitude amplification in the sense of Brassard, H\o yer, Mosca and Tapp~\cite{BHMT}. What is new is the coupling: the pair can be chosen to agree on all the static data above and still be decided at this cost. In a different direction, Gu, Quek, Yelin, Eisert and Leone~\cite{Gu} construct Hamiltonian ensembles with Poisson level statistics that no efficient algorithm can tell apart from the Gaussian unitary ensemble. There the point is that very different spectral statistics can be computationally hidden. Here the two laws have the same local statistics and a polynomial cost, matching from above and below, separates them.
+
+\subsection{Other results and organization}
+
+Section~\ref{s:two} sets out the two regimes of time. Section~\ref{s:flow} deforms a finite configuration so that power sums are preserved and finitely or slowly growing many thermal amplitudes are prescribed, with a Gram matrix giving the optimal displacement. Section~\ref{s:reg} applies this to random spectra with a density bound and a variance bound, which includes determinantal processes; the circular unitary ensemble in Section~\ref{s:cue} is an example that needs no further hypothesis. Section~\ref{s:path} prescribes the law of the fluctuation as a continuous function of time over a window. Section~\ref{s:rigidity} shows where the construction must stop: a determinantal law with a positive contraction kernel and a sine kernel limit has the usual ramp and plateau, a conclusion in line with the filtered ramp formula of~\cite{YS}, and Section~\ref{s:clock} shows that averages of the form factor over long enough time intervals are stable. Determinantal point processes and their variance formulas are surveyed by Soshnikov~\cite{Soshnikov}. A table of notation is at the end (page~\pageref{app:notation}).
+
+The constructed laws are obtained from an input law by a deformation of its points. They are probability measures on real spectra, and after conjugation by a Haar unitary they are invariant Hermitian ensembles, but in general they have neither a single trace potential nor a determinantal structure. No statement is made about which completion a gravitational theory should choose.
+
+\section{Two limits of a spectral experiment}\label{s:two}
+
+\leavevmode\hypertarget{def:two}{}\phantomsection\label{par:two}%
+Let $E_1,E_2,\ldots$ be energy levels of a random Hermitian operator, counted with multiplicity. Define
+\[
+ Z(z)=\sum_i e^{-zE_i},\qquad
+ {\cal K}_{N,\beta}(t)=\frac{1}{N}\Var Z(\beta-it),
+ \qquad \Var W=\E|W-\E W|^2.
+\]
+Here $N$ is a density scale. It can be the matrix dimension, or the reciprocal of a small parameter in a double-scaled model. We use the connected form factor throughout unless explicitly stated. A deterministic shift of the mean alone cannot change it.
+
+For each fixed positive $\beta$, levels well above $1/\beta$ receive little weight. At a fixed time the test $e^{-(\beta-it)E}$ varies smoothly on an interval of length one. At time $t=N\tau$ its phase varies by a fixed angle across one typical spacing. The distinction is already present in a finite matrix with a bounded spectrum. Gravity gives a particularly interesting reason to ask how much information is lost in the first experiment.
+
+\leavevmode\hypertarget{def:genus}{}\phantomsection\label{par:genus}%
+In the orientable model of Saad, Shenker and Stanford~\cite{SSS}, a connected amplitude with $p$ thermal boundaries is organized by powers of $h=e^{-S_0}$. Its formal structure is
+\begin{equation}\label{eq:genus}
+ \kappa_p(Z(z_1),\ldots,Z(z_p))
+ \sim\sum_{g\ge0}h^{2g+p-2}Z_{g,p}(z_1,\ldots,z_p).
+\end{equation}
+Connected surfaces enter the cumulants. At fixed $p$ and fixed complex temperatures this is a statement about smooth linear statistics. Setting $N=h^{-1}$ and $t=\tau/h$ changes the test as the expansion parameter changes. Saad, Stanford, Yang and Yao~\cite{SSYY} and Okuyama and Sakai~\cite{OS} analyze late time expansions in a specified matrix-model setting. A different question is whether the data in~\eqref{eq:genus} logically force a unique pointwise answer at those times among \emph{all} positive spectral laws.
+
+There are three levels to that question.
+\begin{enumerate}
+\item At fixed $N$, exact knowledge of $Z$ on an interval determines the spectrum under ordinary Laplace uniqueness assumptions.
+\item An asymptotic expansion at every fixed order discards terms smaller than every power of $N^{-1}$.
+\item Local convergence of neighboring levels adds microscopic information, but it tests only bounded separations in spacing units. A form factor sums over all separations.
+\end{enumerate}
+The construction below separates the second and third types of information, even taken together, from the pointwise form factor. It also explains why a particular additional assumption, determinantal repulsion with a positive contraction kernel, repairs the inference.
+
+\subsection{A concrete prediction one can reverse}
+\hypertarget{def:haar}{}\phantomsection\label{par:haar}%
+Let $U_N$ be Haar on the unitary group and write its eigenvalues as $e^{2\pi i E_i}$ with $0\le E_i<1$. Fix a nonzero positive number $\gamma$ and take integers $m_N$ with $m_N/N\to\gamma$. The circular ensemble has
+\[
+ N^{-1}\Var\Tr U_N^{m_N}\longrightarrow\min(\gamma,1).
+\]
+For the moment regard the $E_i$ as a real spectrum, measured in turns. There are other random real spectra coupled to this one for which
+\begin{itemize}
+\item every fixed joint thermal moment and cumulant has the same asymptotic expansion whenever the original has one,
+\item bulk limits of every fixed order, including the sine process and consecutive gap distributions, agree,
+\item the normalized variance at $2\pi m_N$ tends to any preassigned number $\sigma^2\ge0$.
+\end{itemize}
+One may even prescribe a bounded non-Gaussian law for the normalized complex trace at that frequency. We prove these assertions below. The resulting law is a probability measure on real spectra. Haar conjugation of the resulting diagonal matrix produces an invariant Hermitian ensemble. It generally loses the single-trace potential and determinantal structure of the input.
+
+\subsection{Notation and the local scale}
+\hypertarget{def:interval}{}\phantomsection\label{par:interval}%
+Fix an interval $I=[a,b]$ of length $L>0$ in a regular part of the spectrum. Only levels in $I$ will move. For these levels write $x=(x_1,\ldots,x_n)$, in increasing order, with $n$ of order $N$. The remaining levels are spectators, but we allow their contributions in every target. The elementary bound
+\begin{equation}\label{eq:crude}
+ |Z_y(z)-Z_x(z)|\le |z|\,\sup_{E\in I}|e^{-zE}|\,
+ \sqrt n\,\|y-x\|_2
+\end{equation}
+\hypertarget{def:order}{}\phantomsection\label{par:order}%
+holds when the moved points stay in $I$. At fixed $\beta$ and $|t|\asymp N$, a displacement of root-mean-square size $o(N^{-3/2})$ cannot change the normalized amplitude $Z/\sqrt N$ by order one. We show that the exponent $3/2$ is achievable for a bounded number of targets, and compute its cost.
+
+\section{An exact deformation of point configurations}\label{s:flow}
+
+\leavevmode\hypertarget{def:grid}{}\phantomsection\label{par:grid}%
+We prescribe the real power sums of orders $1,\ldots,K$ and the complex thermal amplitudes at $M$ frequencies
+\begin{equation}\label{eq:grid}
+ \omega_j=\Omega_N+2\pi j/L,\quad 0\le j<M,\qquad
+ c_0 N\le\Omega_N\le C_0N .
+\end{equation}
+The inverse temperature $\beta\ge0$ is fixed. Our hypotheses on the growth of $K,M$ are convenient sufficient conditions. Throughout this part constants may depend on $I,\beta,c_0,C_0$, and fixed Gram bounds.
+
+\leavevmode\hypertarget{def:obs}{}\phantomsection\label{par:obs}%
+Let $p_0,\ldots,p_{K-1}$ be the real orthonormal Legendre basis for Lebesgue measure on $I$, and let $P_j$ be any primitive of $p_j$. The first $K$ observables are the sums of the $P_j$. Matching these observables is equivalent to matching power sums, because the change of basis is triangular modulo constants. For the other $2M$ observables take real and imaginary parts of
+\[
+ f_j(E)=\omega_j^{-1}\exp((-\beta+i\omega_j)E).
+\]
+\hypertarget{def:gram}{}\phantomsection\label{par:gram}%
+Put all the observables into a column $F(E)$, and let $V(x)$ be the real matrix whose $i$th row is $F'(x_i)^T$. Set
+\[
+ G(x)=N^{-1}V(x)^TV(x),\qquad
+ A_K=1+K+\sqrt M,\qquad B_K=1+K^2+N+M.
+\]
+\hypertarget{def:target}{}\phantomsection\label{par:target}%
+For a complex vector of desired increments $z=(z_0,\ldots,z_{M-1})$ write
+\[
+ b_z=(0_K,\Re(Nz_j/\omega_j)_{j},\Im(Nz_j/\omega_j)_{j})^T.
+\]
+In this vector the zero block is essential. It removes the entire polynomial component of the response.
+
+\begin{theorem}[Exact spectral control]\label{t:flow}
+Suppose that $cI\le G(x)\le CI$ for fixed $0<c<C$, that $K^2+M=O(N)$, and that
+\[
+                  A_K\|b_z\|_2/\sqrt N=o(1).
+\]
+For all large $N$, a new configuration $y$ exists with
+\begin{align}
+ \sum_i y_i^k&=\sum_i x_i^k,\qquad 1\le k\le K,\\
+ \frac{Z_y(\beta-i\omega_j)-Z_x(\beta-i\omega_j)}{\sqrt N}&=z_j,
+                    \quad 0\le j<M. \label{eq:target}
+\end{align}
+The construction preserves strict order within the moved block. Its displacements satisfy
+\begin{equation}\label{eq:disp}
+ \|y-x\|_\infty\le C_1 A_K\|b_z\|_2 N^{-3/2},
+ \qquad
+ N\|y-x\|_2\le C_1\|b_z\|_2.
+\end{equation}
+If no original level of the block lies within twice the first bound of the endpoints, the block remains in $I$. The construction is measurable in the configuration and the target.
+\end{theorem}
+
+\begin{proof}
+\hypertarget{def:flowtime}{}\phantomsection\label{par:flowtime}%
+Use the horizontal lift of a straight segment in the space of observables. In coordinates this is the ordinary differential equation
+\begin{equation}\label{eq:flow}
+ \dot x(s)=N^{-3/2}V(x(s))G(x(s))^{-1}b_z,\qquad x(0)=x.
+\end{equation}
+On any interval of existence,
+\[
+ \frac{d}{ds}\sum_i F(x_i(s))=N^{-1/2}b_z .
+\]
+Integrating to $s=1$ would give precisely the two sets of constraints. It remains to show that a well-conditioned Gram matrix stays well-conditioned.
+
+\leavevmode\hypertarget{def:flowm}{}\phantomsection\label{par:flowm}%
+Write $W=V/\sqrt N$. Differentiation of every column function of $V$ is a linear combination of the same column functions. Thus there is a constant real matrix $D$ with
+\[
+ \dot W=\operatorname{diag}(\dot x_i)\,W D,\qquad
+ \|D\|_{\op}\le C_2 B_K.
+\]
+On the high-frequency pairs this is just rotation and scalar decay. For the polynomial block the identity
+$P_j^{\rm Leg}{}'=\sum_{l<j,\ j-l\ {\rm odd}}(2l+1)P_l^{\rm Leg}$
+for the ordinary Legendre polynomials follows by integration by parts against each lower polynomial. The endpoint terms give $1-(-1)^{j+l}$ and the remaining integral vanishes by orthogonality. In the normalized basis each nonzero entry is bounded by $C_I\sqrt{(j+1)(l+1)}$. The Hilbert--Schmidt norm is therefore $O_I(K^2)$.
+
+On $I$, $\sup_{E}\|F'(E)\|_2\le C_3 A_K$ by $|P_j^{\rm Leg}|\le1$ on $[-1,1]$ and the bounded high-frequency amplitudes. On an enlargement by $o(1/N)$ the same bound with twice the constant holds, since the column functions evolve by the matrix exponential of $D$. Stop the flow if the eigenvalues of $G$ exit $[c/2,2C]$ or if any displacement reaches $2C_1 A_K\|b_z\|_2N^{-3/2}$, with $C_1$ chosen larger than the velocity bound below. Zero target is immediate. Up to the stopping time the row bound and the Gram lower bound imply
+\[
+ \|\dot x\|_\infty\le C_1 A_K\|b_z\|_2 N^{-3/2},
+ \qquad N^2\|\dot x\|_2^2=b_z^T G^{-1} b_z.
+\]
+Since $\|\dot W\|_{\op}\le C_2 B_K\|\dot x\|_\infty\|W\|_{\op}$, the change of $W$ in operator norm through time one is $o(1)$. Neither stopping condition can occur. The vector field is smooth on this compact part of its domain, so continuation gives a solution through time one. Two coordinates that meet have equal velocities. Uniqueness backwards, or permutation equivariance of the solution, rules out a meeting of initially distinct coordinates. Standard continuous dependence on the region of Gram invertibility gives measurability. Taking $y=x(1)$ proves the theorem.
+\end{proof}
+
+\subsection{What makes the displacement efficient?}
+The local cost is given by the inverse Gram matrix. This also quantifies the price paid for keeping the low moments unchanged.
+
+\begin{proposition}[Cost and optimality]\label{p:cost}
+With the assumptions of Theorem~\ref{t:flow},
+\[
+ N^2\|y-x\|_2^2=b_z^T G(x)^{-1}b_z+o(\|b_z\|_2^2).
+\]
+Among competing configurations satisfying the same constraints and $N\|y'-x\|_\infty=o(1)$, the leading term is minimal. The lower bound holds even without that last restriction provided the displacements remain in $I$.
+\end{proposition}
+\begin{proof}
+Uniformly along the path $W(s)=W(0)+o_{\op}(1)$ and $G(s)^{-1}=G(0)^{-1}+o_{\op}(1)$. Consequently
+$N(y-x)=W(0)G(0)^{-1}b_z+o(\|b_z\|_2)$.
+For a competing displacement $\delta$ integrate the derivative along the straight path to get
+\[
+ b_z=\left(\int_0^1 W(x+s\delta)^Tds\right)N\delta .
+\]
+If $N\|\delta\|_\infty=o(1)$, the bracket differs from $W(x)^T$ by $o_{\op}(1)$ by the differential bound above. One need consider only $N\|\delta\|_2=O(\|b_z\|_2)$, since larger costs cannot improve the leading term. The minimum Euclidean norm solution to $W^T v=b_z$ is $WG^{-1}b_z$, proving the comparison.
+
+For the last assertion one can estimate the matrix variation in Hilbert--Schmidt norm by the row bound. The derivative row norm is at most $C A_K B_K$. Thus
+$\|W(x+s\delta)-W(x)\|_{\rm HS}\le C A_K B_K\|\delta\|_2/\sqrt N=o(1)$
+for every potentially improving competitor since $N\|\delta\|_2=O(\|b_z\|_2)$ and $B_K=O(N)$. The same argument applies.
+\end{proof}
+
+If $G$ has low and high blocks $G_{ll},G_{lh},G_{hl},G_{hh}$, the quadratic form on the high coordinates uses the inverse of
+$G_{hh}-G_{hl}G_{ll}^{-1}G_{lh}$.
+This Schur complement subtracts the directions that would disturb the thermal moments. Its positive lower bound, even with a growing number of constraints, is what we verify next.
+
+\section{Regular random inputs}\label{s:reg}
+
+\leavevmode\hypertarget{def:regular}{}\phantomsection\label{par:regular}%
+Call an input regular on $I$ if the following hold with constants independent of $N$. Its mean measure on $I$ is $N r_N(E)\dd E$ with $0<c_I\le r_N\le C_I$. For every bounded real function $g$ supported in $I$ it obeys
+\begin{equation}\label{eq:var}
+ \Var\sum_i g(E_i)\le C_I N\int_I |g(E)|^2\dd E.
+\end{equation}
+The endpoint guard uses only the upper density. We require simplicity, which holds in the examples. A determinantal point process with a locally trace class Hermitian kernel $0\le K_N\le I$ and the stated diagonal bounds is regular. Indeed its variance subtracts the nonnegative trace of $(K_N^{1/2} g K_N^{1/2})^2$ from $\Tr(g^2 K_N)$, with the kernel compressed to $I$.
+
+\begin{lemma}[A sampling estimate]\label{l:sample}
+For regular inputs the hypotheses on $G$ hold with probability tending to one if
+\begin{equation}\label{eq:growth}
+          (K^2+M)(K+M)/N=o(1).
+\end{equation}
+\hypertarget{def:eta}{}\phantomsection\label{par:eta}%
+It suffices, for example, that $K=\lceil(\log N)^2\rceil$ and $M=o(\sqrt N)$. One may also take $K=\lfloor N^\eta\rfloor$ with $0<\eta<1/4$ and $M=o(\sqrt N)$.
+\end{lemma}
+\begin{proof}
+For the expected Gram it suffices to control the Lebesgue Gram of the column functions $F'$ from above and below. The bounds on $r_N$ then give the conclusion by quadratic form comparison without differentiating the density. The polynomial block is the identity. Without the common multiplier $e^{-\beta E}$ the high block consists of sines and cosines, with pairwise rotations and stretches of factor $\sqrt{1+\beta^2/\omega_j^2}$. The frequency differences integrate to zero for distinct indices. The sums of frequencies contribute $O(1/N)$ per entry, hence $O(M/N)$ in operator norm. The main diagonal is $L/2$ before the stretches. Multiplication by $e^{-\beta E}$ preserves uniform upper and lower bounds on that block.
+
+A low-high entry is bounded by $C(1+j)^2/N$ for a polynomial of index $j$. Integrate once against the exponential and use the endpoint bound and the derivative estimate in the proof of Theorem~\ref{t:flow}, followed by Cauchy--Schwarz. The cross-block norm is bounded by its Hilbert--Schmidt norm $O(K^{5/2}\sqrt M/N)$. Since $K^{5/2}\sqrt M\le K^2(K+M)/2$, this tends to zero under~\eqref{eq:growth}.
+
+Apply~\eqref{eq:var} entry by entry to the random Gram. Summing gives
+\[
+ \E\|G-\E G\|_{\rm HS}^2
+ \le \frac{C_I}{N}\int_I\|F'(E)\|_2^4\dd E
+ \le C'\frac{(K^2+M)(K+M)}N .
+\]
+Here the supremum of the squared row norm is $O(K^2+M)$ and its integral is $O(K+M)$. Markov's inequality proves the lemma.
+\end{proof}
+
+\begin{theorem}[Positive laws with matched thermal data]\label{t:law}
+\hypertarget{def:budget}{}\phantomsection\label{par:budget}%
+Let the input be regular on $I$ and assume~\eqref{eq:growth}. Suppose $K/\log N\to\infty$. Let the possibly random target increments satisfy $\|b_z\|\le R_N$ with $A_K R_N=o(\sqrt N)$. There is a coupled output law with the following properties.
+\begin{enumerate}
+\item All the polynomial identities hold on every draw. The prescribed trace increments hold simultaneously on a single event of probability $1-o(1)$ that may be chosen independently of the targets.
+\item Uniformly on every compact set of complex $u$, and for each fixed derivative order $l$ and every $A>0$,
+\begin{equation}\label{eq:flat}
+ \sup_u|\partial_u^l(Z_y(u)-Z_x(u))|=O_A(N^{-A}).
+\end{equation}
+Only the difference of the moved finite blocks is meant when the full traces do not exist. For every fixed finite list of thermal traces having moments of each fixed order of at most polynomial growth, all joint moments and cumulants differ by $O_A(N^{-A})$.
+\item The displacement in spacing units is uniformly $o(1)$. Every existing microscopic point-process limit in the regular interior is preserved, as are finite local correlation measures tested against continuous compactly supported functions when the needed local count moments are uniformly integrable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Accept a configuration when the fixed Gram bounds hold and its points in $I$ are clear of the endpoints by $2 C_1 A_K R_N/N^{3/2}$. Rejecting means making no change. The failure probability is bounded by a constant times
+\[
+ (K^2+M)(K+M)/N+A_K R_N/\sqrt N .
+\]
+The second term follows by integrating the intensity over the two short strips. On the accepted event $n\le C'N$ because the first column is constant. The displacement bounds hold also on the rejected event.
+
+\leavevmode\hypertarget{def:taylor}{}\phantomsection\label{par:taylor}%
+On $I$ approximate $(-E)^l e^{-uE}$ by multiplying the Taylor polynomial of order $K-l$ by $(-E)^l$. With $B=1+\max_{I}|E|$, $T=\sup |u|$, the error in the moved sum is bounded by
+\begin{equation}\label{eq:taylor}
+ 2 C'N B^l e^{TB}\frac{(TB)^{K-l+1}}{(K-l+1)!}.
+\end{equation}
+The polynomial parts cancel exactly. Stirling's inequality yields~\eqref{eq:flat}. For products telescope one factor at a time and use H\"older's inequality. The moment-cumulant formula is a fixed finite polynomial, which gives the cumulant statement.
+
+Center now at an interior energy $E_0$ and rescale by $N$ times any fixed positive constant. For a Lipschitz test of compact support, the change in its sum is at most its Lipschitz constant times the maximal rescaled displacement times the count in a slightly enlarged compact set. Those counts are tight by the intensity bound. Approximation extends the assertion to continuous tests. Testing products on distinct tuples uses the corresponding power of the enlarged count, so uniform integrability yields convergence of the correlation measures. For determinantal inputs the factorial moments of fixed microscopic counts are bounded by Hadamard's inequality and the diagonal bound. This proves the claims.
+\end{proof}
+
+Two features of this result are useful. First, the error in~\eqref{eq:flat} is \emph{pathwise}, so no rare event with a large thermal trace is being used to hide a difference. Second, for $K=\lfloor N^\eta\rfloor$ and $|u|\le N^\xi$, $0<\xi<\eta<1/4$, the right side of~\eqref{eq:taylor} is bounded by $\exp(-c N^\eta\log N)$ for any $c<\eta-\xi$ and large $N$. Thus the indistinguishability persists on growing domains.
+
+\subsection{Prescribing the law of the fluctuation}
+
+\leavevmode\hypertarget{def:fluct}{}\phantomsection\label{par:fluct}%
+Put $X_j=N^{-1/2}(Z_x(\beta-i\omega_j)-\E Z_x(\beta-i\omega_j))$. If $M$ is fixed and $\sup_N\E\|X\|^4<\infty$, let $Y$ be any desired centered complex random vector of finite second moment on an extended probability space. Choose $R_N\to\infty$ sufficiently slowly, and use the target increment $Y-X$ when it lies within the norm budget and zero otherwise. On success,
+\[
+ N^{-1/2}\big(Z_y(\beta-i\omega_j)-\E Z_x(\beta-i\omega_j)\big)=Y_j .
+\]
+On failure the left side is $X_j$. The failure probability tends to zero by the sampling bound and tightness. The errors tend to zero in $L^2$ by uniform integrability of $\|X\|^2$ and integrability of $\|Y\|^2$. Centering by the \emph{new} mean instead changes this by $o(1)$ in $L^2$. In particular every positive semidefinite covariance matrix can be prescribed, or the entire vector can be suppressed. A uniform bound on the fourth moment of the \emph{uncentered} trace is unnecessary.
+
+\leavevmode\hypertarget{def:cov}{}\phantomsection\label{par:cov}%
+There is a simpler way to increase a form factor without any fourth moment hypothesis. Choose an independent centered bounded increment vector with covariance $\Sigma$. Use the common acceptance event of Theorem~\ref{t:law}. The normalized mean stays exactly fixed, the cross covariance vanishes and the covariance increment is
+\begin{equation}\label{eq:add}
+                      \Prob(\text{accept})\,\Sigma .
+\end{equation}
+For $M=o(\sqrt N)$ and logarithmic-squared $K$, independent phases of uniformly bounded moduli meet the norm budget since $(K+\sqrt M)\sqrt M=o(\sqrt N)$. The prescription can increase the connected form factor across an entire growing \emph{discrete} set of frequencies. It makes no assertion of a constant response between grid points.
+
+\begin{corollary}[Sharp scale for finitely many targets]
+For a regular input with $K=\lceil\log^2 N\rceil$ and $M$ fixed, a nonzero fixed normalized trace increment costs root-mean-square displacement of order $N^{-3/2}$ with probability tending to one. Every smaller order fails deterministically on configurations with $n$ comparable to $N$.
+\end{corollary}
+\begin{proof}
+The Gram event gives $n\asymp N$. Apply Proposition~\ref{p:cost} and~\eqref{eq:crude} at a nonzero target. This is a bound on the displacement of the levels themselves. It imposes no computational bound on producing them.
+\end{proof}
+
+\subsection{When the spectrum itself must have a density}
+
+For independent random shifts the construction can be implemented by smooth changes of variables away from the wall, with a slightly enlarged guard. This gives a version with a positive density whenever the input has one on the ordered chamber. We record the details since exact prescription of a deterministic trace by itself can create a singular law.
+
+Fix a deterministic allowed increment and a number of levels in $I$. On the open set of configurations with positive Gram, multiply the right side of~\eqref{eq:flow} by a smooth scalar in $[0,1]$. Choose it equal to one on the smaller Gram and endpoint region swept out by successful paths and zero outside the larger region with Gram in $[c/4,4C]$ and points at positive distance from the endpoints. For this version choose the acceptance margin to be four times the bound in~\eqref{eq:disp}. The regions are separated by a positive distance for each $N$ with a nonzero budget. A smooth cutoff exists by convolution after a small enlargement, and permutation averaging preserves symmetry. Work separately on each open chamber of fixed block membership. The smooth flow preserves the chamber and has a smooth inverse there at time one. The chamber boundaries are null for an input density. The flow still preserves the low moments exactly. The trace increment is multiplied by the integrated cutoff along the path and hence by a number between zero and one. It equals the requested increment on the acceptance event. With bounded independent targets and bounded input second moments for the centered normalized trace, the additional error is $o_{L^2}(1)$, so the limiting covariance increase survives. A mixture of positive densities remains positive. This observation does not preserve the special form of a unitary log gas.
+
+\section{A complete example on the circle}\label{s:cue}
+
+\leavevmode\hypertarget{def:cue}{}\phantomsection\label{par:cue}%
+In the circular unitary ensemble (CUE) let $E_i$ be the eigenangles divided by $2\pi$ and reduced to $[0,1)$. The Haar eigenangle density is proportional to the squared Vandermonde, and the kernel relative to Lebesgue measure is
+\[
+ K_N(x,y)=\sum_{l=0}^{N-1}e^{2\pi i l(x-y)}.
+\]
+These facts follow from the Weyl integration formula and orthogonality of Fourier functions~\cite{Meckes}. The determinant expansion, followed by integration of one variable at a time, gives the correlation functions $\det[K_N(x_i,x_j)]$. The one-point density is exactly $N$. Off the endpoints the scaled kernel, after cancellation of a diagonal phase, tends locally uniformly to $\sin(\pi u)/(\pi u)$ for a separation $u/N$. The same is true across the cut in the circular metric. The count bounds in the proof of Theorem~\ref{t:law} apply at the cut as well.
+
+For any bounded function $f$ on the circle the variance formula reads
+\[
+ \Var\sum_i f(E_i)
+  =\sum_{k\in\mathbb Z}\min(N,|k|)|\widehat f(k)|^2 .
+\]
+Indeed, in the orthonormal Fourier basis the variance equals the sum of squared matrix entries of multiplication by $f$ between occupied modes $0,\ldots,N-1$ and their complement. A shift by $k$ carries exactly $\min(N,|k|)$ occupied modes outside. This proves the ramp and plateau formula in Section~\ref{s:two}, including its normalization, with no asymptotic input.
+
+For completeness, the fourth moment needed to remove an existing fluctuation has a uniform elementary bound. For a bounded real test $f$ with $|f|\le B$, integration of the squared determinant gives
+\[
+ \E e^{s\sum f(E_i)}
+ =\det(I+P(e^{sf}-1)P)|_{\operatorname{ran}P},
+\]
+\hypertarget{def:four}{}\phantomsection\label{par:four}%
+where $P$ is the rank $N$ Fourier projection. Expand the logarithm through order four. Every trace appearing in the $j$th cumulant for fixed $j$ is bounded by $NB^j$ times a combinatorial constant, since there are finitely many compositions of $j$. In particular the fourth central moment is $O_B(N^2)$ by the fourth cumulant plus three times the squared variance. Apply this to the two real components of an oscillatory complex test. The same proof supplies higher fixed moments after normalization.
+
+\begin{corollary}[An unconditional reversal]\label{c:cue}
+\hypertarget{def:offsets}{}\phantomsection\label{par:offsets}%
+Let $m_N/N\to\gamma>0$ for positive integers $m_N$ and let $J$ be a fixed finite list of distinct integer offsets. There are coupled real spectra in $[0,1]$ preserving the first $\lfloor N^\eta\rfloor$ power sums exactly, for any fixed $0<\eta<1/4$, such that
+\[
+ \left(\frac{\sum_i e^{2\pi i(m_N+j)y_i}
+        -\E\sum_i e^{2\pi i(m_N+j)y_i}}{\sqrt N}\right)_{j\in J}
+\]
+converges in law and second moments to any prescribed centered complex vector of finite second moment. Every level moves by $o(1/N)$ uniformly. The unfolded sine limit of each fixed order remains unchanged.
+\end{corollary}
+\begin{proof}
+Take $I=[0,1]$ in Theorem~\ref{t:law}, include the intervening offsets with zero increment and apply the prescription after the theorem, using the fourth moment just proved. For gap distributions in the natural cyclic labeling the maximal scaled gap change is at most twice the maximal scaled displacement. For local point processes one uses the count argument across both ends of the cut.
+\end{proof}
+
+A particularly simple pair takes $m_N=N$ and replaces the unit plateau by zero, or replaces it by the variance of a uniform random phase of radius two. Thus the discrepancy need not be a small perturbative coefficient. The operation couples a large number of levels through the choice of the target. The local change vanishes even though the ensemble acquires a correlation over macroscopic separations.
+
+\section{How much evolution time tells the laws apart}\label{s:detect}
+
+This section proves Theorem~\ref{intro:detect}. The cost model is the one stated before that theorem. A circuit has a fixed time budget, with padded slots or a worst case bound on branches chosen adaptively. For a coherent superposition of several times in one call the largest absolute time is charged, and parallel calls are charged their sum.
+
+\subsection{Removing a logarithm from the maximum displacement}
+
+Theorem~\ref{t:flow} bounds the largest displacement with a factor that depends on the polynomial degree. For a single frequency and a bounded increment the factor can be removed with high probability; with it the two bounds on the time would not match.
+
+\leavevmode\hypertarget{def:blocks}{}\phantomsection\label{par:blocks}%
+Take $I=[0,1]$, $\beta=0$, $M=1$, $\Omega_N=2\pi N$ and $K=\lceil\log^2N\rceil$, with the circular unitary ensemble as input. Write the Gram matrix of Section~\ref{s:flow} in blocks,
+\[
+ G=\begin{pmatrix}A&B\\B^T&C\end{pmatrix},
+\]
+where $A$ belongs to the $K$ Legendre derivatives and $C$ to the real and imaginary parts at the frequency $2\pi N$. By Lemma~\ref{l:sample}, with probability tending to one $G$ has fixed upper and positive lower bounds. Moreover
+\[
+ \E\norm{B-\E B}_{\HS}^2=O(K/N),\qquad \norm{\E B}_{\HS}=O(K^{5/2}/N).
+\]
+The first bound is the variance inequality~\eqref{eq:var} applied to each product of a normalized polynomial with a bounded sinusoid, and the second is the integration by parts estimate in the proof of Lemma~\ref{l:sample}. Hence the condition $K\norm{B}_{\op}\le1$ holds with probability $1-o(1)$.
+
+\leavevmode\hypertarget{def:vel}{}\phantomsection\label{par:vel}%
+Let $z$ have modulus $64$ and ask for the increment $z$ in the trace divided by $\sqrt N$. The vector $b_z$ of Section~\ref{s:flow} then has bounded norm and vanishes in the first block. Put $v=G^{-1}b_z$. The vector $v$ is bounded and its first block is $v_{\rm low}=-A^{-1}Bv_{\rm high}$. The differential bound in the proof of Theorem~\ref{t:flow} shows that the normalised evaluation matrix changes by $O(K/\sqrt N)$ in operator norm along the path, so $K\norm{B}_{\op}\le2$ on the whole path for large $N$. The first block of each row of the evaluation matrix has norm $O(K)$ and the second is bounded, so the product of a row with $v$ is $O(1)$, uniformly in the phase of $z$. The velocity in~\eqref{eq:flow} is therefore $O(N^{-3/2})$. The endpoint condition of Theorem~\ref{t:law} still fails with probability $o(1)$.
+
+\leavevmode\hypertarget{def:pair}{}\phantomsection\label{par:pair}%
+\hypertarget{def:phase}{}\phantomsection\label{par:phase}%
+Accept the configurations that satisfy these conditions and leave the others unchanged. On acceptance take $z=64e^{i\theta}$ with $\theta$ uniform and independent of the spectrum. Use the same Haar eigenvectors for the original and the deformed spectrum, so that $\norm{H_1-H_0}_{\op}$ is the largest displacement of a level. The power sums agree exactly, and the statements on cumulants and local limits are those of Theorem~\ref{t:law}. The unperturbed trace at time $2\pi N$ divided by $\sqrt N$ has mean zero and second moment one. The increment has mean zero conditionally on the spectrum and variance $64^2$ times the acceptance probability. This proves parts (1) and (2).
+
+\subsection{No protocol with a smaller order of time}
+
+\leavevmode\hypertarget{def:dist}{}\phantomsection\label{par:dist}%
+For coupled matrices Duhamel's formula gives
+\[
+ \norm{e^{itH_1}-e^{itH_0}}_{\op}\le\abs t\,\norm{H_1-H_0}_{\op},
+\]
+and the same holds under control and in the presence of a reference system. For two states $\sigma,\sigma'$ let $d_{\rm tr}(\sigma,\sigma')=\frac12\norm{\sigma-\sigma'}_1$ be their trace distance. Replacing one call changes the output of a circuit by at most the norm above in this distance: for pure inputs subtract the two vectors, and for mixed inputs purify. A telescoping sum, together with the contractivity of the intermediate operations, shows that the final states of the circuit run with $H_0$ and with $H_1$ are within $d_{\rm tr}\le CTN^{-3/2}$ for a budget $T$. For a classical decision tree replace the calls one at a time starting from the last; each node contributes its probability of being reached under the common earlier calls times the bound for its own call, and the sum is the expected cost of the path, which is at most $T$. Averaging over the coupling does not increase the distance, by convexity. Two equally likely states are told apart with probability at most $(1+d_{\rm tr})/2$. Hence success $2/3$ requires $d_{\rm tr}\ge1/3$ and so $T\ge cN^{3/2}$, even for an observer who knows both laws completely.
+
+\subsection{A protocol of matching order}
+
+\leavevmode\hypertarget{def:states}{}\phantomsection\label{par:states}%
+Let $\ket{\Phi}=N^{-1/2}\sum_j\ket{j,j}$, put $U=e^{2\pi iNH}$ and $\ket{\xi}=(U\otimes I)\ket{\Phi}$. Write $X=\Tr U/\sqrt N$, so that $\abs{\braket{\Phi}{\xi}}^2=\abs X^2/N$. The reflection about $\ket\Phi$ costs nothing and the reflection about $\ket\xi$ uses one forward and one inverse call. Starting from $\ket\xi$, after $k$ alternations of the two reflections a measurement finds $\ket\Phi$ with probability
+\[
+ \sin^2\bigl((2k+1)\arcsin(\abs X/\sqrt N)\bigr),
+\]
+\hypertarget{def:twox}{}\phantomsection\label{par:twox}%
+which is the usual amplitude amplification~\cite{BHMT}. Take $2k+1$ to be the positive odd integer nearest to $\pi\sqrt N/128$. Under the coupling, write $X_0$ and $X_1$ for the two values of $X$. With probability at least $15/16-o(1)$ the configuration is accepted and $\abs{X_0}\le4$, by the second moment, and then $60\le\abs{X_1}\le68$. On this event the final angle lies in $[0,\pi/32+o(1)]$ for the first law and within $\pi/32+o(1)$ of $\pi/2$ for the second. Decide for the second law when $\ket\Phi$ is found. The average probability of a correct decision is at least
+\[
+ (15/16)\cos^2(\pi/32)-o(1)>2/3
+\]
+for large $N$. The protocol makes $2k+1$ calls of duration $2\pi N$, a total of order $N^{3/2}$. This proves part (3).
+
+A single preparation followed by a return measurement succeeds with probability of order $1/N$, so independent repetitions need order $N$ calls to see a constant number of returns, against order $\sqrt N$ calls above. A difference of order one in the form factor divided by $N$ is therefore not a difference of order one between the output states of a single experiment.
+
+\subsection{Thermal states cannot tell the pair apart}
+
+\leavevmode\hypertarget{def:thermal}{}\phantomsection\label{par:thermal}%
+In a common eigenbasis the thermal purifications have coefficients $\sqrt{p_i(x)}$ with $p_i(x)=e^{-\beta x_i}/Z_x(\beta)$. If $\max_i\abs{x_i-y_i}\le\delta$ and $\beta\ge0$, the ratios of the coefficients for $y$ and $x$ lie in $[e^{-\beta\delta},e^{\beta\delta}]$, so the two vectors are within $e^{\beta\delta}-1$ in norm. Any common circuit applied to the two purifications, after adjoining the same reference system, gives outputs within half trace distance $e^{\beta\delta}-1$. For the pair of Theorem~\ref{intro:detect} this tends to zero at fixed $\beta$. The difference between the laws is visible only to an observer who can evolve for a time of order $N^{3/2}$.
+
+\section{A full physical time window}\label{s:path}
+\hypertarget{def:carrier}{}\phantomsection\label{par:carrier}%
+Prescribing a discrete grid might leave a loophole if the observation time had a small continuous uncertainty. We now remove that loophole. In this section we retain the uniform density and use a central carrier $\omega_N=2\pi m_N$ with $\omega_N/N\to\tau>0$. The offset $u$ is a physical frequency of order one, with no factor of $N$.
+
+\leavevmode\hypertarget{def:window}{}\phantomsection\label{par:window}%
+Fix a finite number $S>0$ and an inverse temperature $\beta\ge0$. Define
+\[
+ X_N(u)=N^{-1/2}\left\{\sum_{i=1}^N
+ e^{(-\beta+i\omega_N+iu)x_i}
+ -\E\sum_{i=1}^N e^{(-\beta+i\omega_N+iu)x_i}\right\},
+ \quad |u|\le S.
+\]
+We give the path space the supremum norm. The following result permits the target to have a covariance function unrelated to the circular sine process.
+
+\begin{theorem}[Window law]\label{t:path}
+\hypertarget{def:out}{}\phantomsection\label{par:out}%
+For CUE input let $Y$ be a centered random continuous complex function on $[-S,S]$ with $\E\|Y\|_\infty^2<\infty$. One can choose a joint law of the input, $Y$ and an output spectrum so that the output centered trace field satisfies
+\[
+                  \E\|X_N^{\rm out}-Y\|_\infty^2\longrightarrow0 .
+\]
+Also $\sup_{|u|\le S}|\E Z_y(\beta-i(\omega_N+u))-\E Z_x(\beta-i(\omega_N+u))|/\sqrt N\to0$. The output preserves the first $K=\lceil\log^2 N\rceil$ real power sums exactly. The bound $N\max_i|y_i-x_i|\to0$ holds uniformly over the construction. The local and thermal conclusions of Theorem~\ref{t:law} hold.
+\end{theorem}
+
+We prove the theorem in three steps. The first constructs a prescribed additive response. The second gives density of the available responses, with no claim of a uniform condition number. The third uses tightness to select the responses on individual samples.
+
+\begin{lemma}[Response of a real velocity]\label{l:resp}
+\hypertarget{def:resp}{}\phantomsection\label{par:resp}%
+For any fixed smooth complex $g$ supported in the interior of $[0,1]$, one can preserve the first $K$ moments and add to the normalized uncentered field, in $L^2$ of the supremum norm, the limiting function
+\[
+              T_\beta g(u)=\int_0^1 e^{-\beta x+iux}g(x)\dd x .
+\]
+The assertion is simultaneous for a fixed finite menu of functions, including selection of the index from the sampled data.
+\end{lemma}
+\begin{proof}
+\hypertarget{def:proj}{}\phantomsection\label{par:proj}%
+Let $P$ now denote the $N$ by $K$ polynomial evaluation matrix with columns $p_j(x_i)$, and $\Pi=P(P^TP)^{-1}P^T$. Use the velocity
+\[
+ v_N(x)=\frac{2}{\omega_N/N}
+            \Re\big(-i e^{-i\omega_N x} g(x)\big),\qquad
+ \dot x=N^{-3/2}(I-\Pi(x))v_N(x).
+\]
+Here $v_N(x)$ on a vector is applied entrywise. The derivative of each low observable vanishes exactly. On the event of good polynomial Gram and a guard of size $C_g(1+K)N^{-3/2}$ at the endpoints the flow exists through time one. Indeed $\|v_N\|_2\le C_g\sqrt N$ and, while the Gram remains controlled, $\|\Pi v_N\|_\infty\le C_g K$ by the row norm bound. Thus the variation of $P/\sqrt N$ is $O_g((1+K)^3N^{-3/2})$ by the polynomial differentiation estimate. This closes the same continuation argument. On failure use the identity transformation. The guard fails with probability $O_g((1+K)/\sqrt N)$ and the polynomial Gram failure probability goes to zero by Lemma~\ref{l:sample}.
+
+At time zero the vector $P^T v_N/N$ tends to zero in mean square. Its squared fluctuation is $O_g(K/N)$ by the variance inequality. The squared norm of the mean is $O_g(K^5/N^2)$ by one integration by parts in each component. On the good event $\|\Pi v_N\|_2/\sqrt N$ is consequently small in $L^2$. This remains true along the path. The normalized evaluation matrix changes by $o(1)$ in operator norm, so the bounded inverse Gram changes by $o(1)$, and each coordinate of the velocity function changes by $O_g((1+K)/\sqrt N)$. It follows that
+\[
+ N\big\|y-x-N^{-3/2}v_N(x)\big\|_2\longrightarrow0
+ \quad\text{in } L^2 .
+\]
+The exceptional event is harmless here because $v_N$ is uniformly bounded.
+
+Taylor expansion of the oscillatory statistic at $x$ gives a remainder bounded by $C N^{3/2}\|y-x\|_2^2=O_g(N^{-1/2})$, uniformly in $u$. The error in the velocity replacement tends to zero by~\eqref{eq:crude}. The linear term, up to a uniform $o(1)$, is
+\[
+ \frac1N\sum_i e^{-\beta x_i+iux_i}
+ \left(g(x_i)-e^{2i\omega_N x_i}\overline{g(x_i)}\right).
+\]
+The first mean is $T_\beta g$ and the second is $O_g(1/N)$ by integration by parts. The variance of each normalized sum and of its first offset derivative is $O_g(1/N)$. The one-dimensional Sobolev bound $\|f\|_\infty^2\le C_S\int (|f|^2+|f'|^2)$ yields the uniform mean-square conclusion. Taking the maximum over a finite menu is bounded in square by the sum of the squared errors. This permits arbitrary data-dependent selection from that menu.
+\end{proof}
+
+\begin{lemma}[Density of the responses]
+The set of $T_\beta g$ for smooth complex $g$ compactly supported in $(0,1)$ is dense in $C([-S,S];\C)$ in the uniform norm.
+\end{lemma}
+\begin{proof}
+\hypertarget{def:meas}{}\phantomsection\label{par:meas}%
+A continuous linear functional annihilating the range is integration against a finite complex measure $\eta$ on $[-S,S]$. Its Fourier transform at $x$ must vanish for every $x\in(0,1)$ by testing in $g$, since $e^{-\beta x}>0$. The transform is entire by compact support. Its vanishing implies that every polynomial moment of $\eta$ is zero, hence $\eta=0$ by polynomial density. Hahn--Banach gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:path}]
+The fields $X_N$ are tight in $C([-S,S])$. In fact the variance bound for the process and its derivative gives a bounded expected squared $H^1$ norm. A bounded ball in $H^1$ is precompact in the continuous functions by the $1/2$-H\"older bound from Cauchy--Schwarz. The fourth moment argument for bounded tests applies also to the derivative, and integration bounds the fourth moment of the $H^1$ norm. In particular the squared uniform norms are uniformly integrable.
+
+Couple $Y$ independently, for example. The family $Y-X_N$ is tight and its squared norms are uniformly integrable. Given $\epsilon>0$, choose a compact subset of path space for which the expectation of the squared norm on its complement is below $\epsilon^2$, uniformly in $N$. Use a finite uniform $\epsilon$-net there, approximate the centers by attainable responses with error at most $\epsilon$, and choose the first available center on each draw. Off the compact set use the zero velocity. Lemma~\ref{l:resp} gives an output, centered for the moment about the \emph{input} mean, with limiting squared distance to $Y$ at most $5\epsilon^2$. Subtracting its own mean increases the root-mean-square bound by at most a factor two.
+
+Use the menus for $\epsilon=1/j$ on successive intervals $N_j\le N<N_{j+1}$. Choose each $N_j$ large enough for the mean-square bounds and for the deterministic spacing-unit displacement of its entire menu to be at most $1/j$. The polynomial identities are the same for every menu. The trace and local conclusions follow as before. This diagonal choice supplies existence and does not give an efficient reconstruction algorithm.
+\end{proof}
+
+This theorem controls \emph{the whole path} on each fixed window. The density proof can require an extremely large velocity norm when the target oscillates rapidly in $u$. This is the reason the proof does not give arbitrary profiles over offsets of order $N$. One can, however, suppress the field on a sequence of growing windows of unspecified slow growth. Apply the theorem with $Y=0$ and integer $S=j$, diagonalizing the accuracy and spacing bounds once more. The windows can be chosen to satisfy $S_N\to\infty$ and $S_N/N\to0$.
+
+\section{What forces the ramp?}\label{s:rigidity}
+
+We give two converses. The first imposes structure on the \emph{law}. The second imposes resolution limits on the \emph{measurement}.
+
+\subsection{A saturation argument for kernels}
+The limiting formula is familiar from the sine kernel and the filtered ramp calculation~\cite{YS}. The point here is the weakness of the tail assumption needed in the determinantal case.
+
+\begin{theorem}[Uniform determinantal rigidity]\label{t:rigid}
+\hypertarget{def:kernel}{}\phantomsection\label{par:kernel}%
+Suppose a locally trace class Hermitian positive contraction $K_N$ on the line defines the spectral process, with the correlation kernel taken in its spectral version. Extend kernels on a subdomain by zero. Write $r_N(x)=K_N(x,x)/N$. Fix $\beta\ge0$ and assume that the thermal statistic is integrable and square integrable for each $N$. Suppose for a nonnegative $r$
+\begin{align*}
+ D_N=\int e^{-2\beta x}r_N(x)\dd x&\longrightarrow
+ D=\int e^{-2\beta x}r(x)\dd x<\infty,\\
+ N^{-2}|K_N(x,x+u/N)|^2&\longrightarrow
+ \left(\frac{\sin(\pi r(x)u)}{\pi u}\right)^2
+\end{align*}
+for Lebesgue-almost all $(x,u)$ in the second line. Then
+\[
+ \sup_{\tau\in\R}\left|{\cal K}_{N,\beta}(N\tau)-
+   \int e^{-2\beta x}\min\{r(x),|\tau|/(2\pi)\}\dd x\right|
+ \longrightarrow0.
+\]
+No off-diagonal rate or global pointwise majorant for the kernel is required.
+\end{theorem}
+
+\begin{proof}
+\hypertarget{def:deficit}{}\phantomsection\label{par:deficit}%
+Subtracting the product of the one-point functions leaves the diagonal and the negative of the squared kernel. After the change $y=x+u/N$ the nonnegative subtracted density is
+\[
+ g_N(x,u)=e^{-\beta(2x+u/N)}N^{-2}|K_N(x,x+u/N)|^2.
+\]
+The arithmetic-geometric mean inequality and symmetry show that its total mass is at most
+\[
+ N^{-1}\int e^{-2\beta x}\int |K_N(x,y)|^2\dd y\dd x
+ \le D_N .
+\]
+For the last inequality compress to increasing compact sets and use the positive contraction inequality under a nonnegative diagonal weight. Equivalently integrate the inequality of trace measures and pass to the limit.
+
+The a.e. limit $g$ has total mass exactly $D$, since the squared sinc integrates to $r(x)$ in $u$ by Plancherel. Fatou's inequality forces convergence of total mass. Now $\min(g_N,g)\to g$ a.e. and is at most $g$, so $\|g_N-g\|_1\to0$. The form factor is $D_N-\int e^{-i\tau u}g_N(x,u)\dd x\dd u$. The Fourier transform of the squared sinc is the overlap length of two intervals of length $r(x)$ separated by $|\tau|/(2\pi)$. This proves the formula with uniform error at most $|D_N-D|+\|g_N-g\|_1$.
+\end{proof}
+
+The proof uses the full budget of the missing pairs. Leaving a fixed amount at remote lags would make the limiting sine kernel too small. The theorem also shows why a pointwise kernel hypothesis is stronger than convergence of the point process against fixed local tests. The latter gives no density for the subtracted measure and does not force its sign.
+
+\subsection{A diagnostic for any positive spectral law}
+\hypertarget{def:signed}{}\phantomsection\label{par:signed}%
+Let $\rho_{1,N}$ and $\rho_{2,N}$ be the intensity and ordered distinct-pair measures of a simple process. Push the signed measure
+\[
+ \frac{e^{-\beta(x+y)}}{N}
+ (\rho_{1,N}\otimes\rho_{1,N}-\rho_{2,N})(\dd x,\dd y)
+\]
+forward by $u=N(y-x)$, and call it $\lambda_N$. Assume the individual integrals are finite. It is even. The connected form factor is again $D_N-\widehat\lambda_N(\tau)$, taking $D_N=N^{-1}\int e^{-2\beta x}\rho_{1,N}(\dd x)$. Write $\lambda(\dd u)=\int g(x,u)\dd x\dd u$ for the limiting sine deficit above, and let $R(\tau)=D-\widehat\lambda(\tau)$, where the hat denotes the Fourier transform in $u$.
+
+\begin{proposition}[The price of a discrepancy]\label{p:neg}
+Suppose $D_N\to D$ and $\lambda_N$ converges vaguely to $\lambda$. For every $T<\infty$,
+\[
+ \limsup_N\sup_{|\tau|\le T}
+ |{\cal K}_{N,\beta}(N\tau)-R(\tau)|
+ \le 2\limsup_N\lambda_N^-(\R).
+\]
+Here $\lambda_N^-$ is the negative part in the Jordan decomposition. If instead $|\lambda_N|$ has uniformly vanishing tails, the left side is zero even when the negative masses do not vanish.
+\end{proposition}
+\begin{proof}
+Vague convergence gives bounded variation on each compact subset by uniform boundedness applied after multiplying by a compact cutoff equal to one there. Hence Fourier transforms with a fixed compact cutoff converge uniformly on compact frequency sets by a finite net. For a continuous $0\le\chi\le1$ supported on a compact interval,
+\[
+ \int(1-\chi)\dd|\lambda_N|\le D_N-\int\chi\dd\lambda_N+
+ 2\lambda_N^-(\R),
+\]
+since $\mathcal K_{N,\beta}(0)\ge0$. Bound the remainder of both Fourier transforms by tail variation. Let the cutoffs increase to one and use $\lambda(\R)=D$. Uniform tail tightness permits this last argument directly.
+\end{proof}
+
+For the circular construction the hypothesis of vague convergence is automatic. Before the deformation the local kernel formula and bounded density imply convergence on compact lag sets. For a compactly supported Lipschitz lag test only pairs in a strip of width $C/N$ contribute. Their expected count is $O(N)$ by the distinct-pair density bound $N^2$. The change in each test is $o(1)$ uniformly, including the thermal weights. For the product-intensity term use two independent copies of the coupling. Uniform approximation gives the continuous case. Consequently replacing the unit plateau at $\beta=0$ by zero requires $\liminf\lambda_N^-(\R)\ge1/2$, by applying the proposition along a subsequence realizing the lower limit. This quantifies a genuinely long-range excess of pairs. Positive probabilities alone do not prevent it.
+
+\section{The resolution of a clock}\label{s:clock}
+
+A clock that averages over a fraction of the Heisenberg time measures a different quantity. We give a quantitative stability statement that does not require a sign on pair correlations.
+
+\begin{theorem}[Stability of time averages]\label{t:avg}
+\hypertarget{def:avg}{}\phantomsection\label{par:avg}%
+Let $x$ be the CUE spectrum in turns and $y$ any coupled real spectrum in $[0,1]$ with $\max_i|x_i-y_i|\le\epsilon_N/N$, where $0\le\epsilon_N\le1$. For fixed $T$ and $\beta\ge0$,
+\[
+ \int_{-T}^T \E\left|\frac{Z_y(\beta-iN\tau)-Z_x(\beta-iN\tau)}
+ {\sqrt N}\right|^2\dd\tau\le C_{T,\beta}\epsilon_N^2.
+\]
+Let $w_N$ be any probability density supported there and bounded by $A/\delta_N$. The difference of the square roots of the $w_N$-averaged connected form factors is at most $C_{T,\beta}\sqrt{A}\epsilon_N/\sqrt{\delta_N}$. In particular if $\epsilon_N\to0$, the form factors converge to the same limit in $L^1([-T,T])$.
+\end{theorem}
+
+\begin{proof}
+\hypertarget{def:cut}{}\phantomsection\label{par:cut}%
+Majorize the indicator of the interval by a smooth nonnegative compactly supported $\chi$. After integrating the square the summand is a mixed finite difference in $s,t$ of
+\[
+ L_N(s,t)=e^{-\beta(s+t)}\int\chi(\tau)e^{iN\tau(s-t)}\dd\tau.
+\]
+Repeated integration by parts gives $|\partial_s\partial_tL_N|\le C N^2(1+N|s-t|)^{-3}$ on the unit square. On the rectangle between $(x_i,x_j)$ and $(y_i,y_j)$ the lag changes by at most two in rescaled units. Thus the mixed difference is at most $C'\epsilon_N^2(1+N|x_i-x_j|)^{-3}$ in absolute value. The expected sum of these last weights is $O(N)$, counting the diagonal exactly and integrating the distinct-pair bound $N^2$. Divide by $N$.
+
+Centering is an orthogonal projection in the probability variable. Use the reverse triangle inequality in the product of that space with $L^2(w_N)$. Finally, the input connected form factor is bounded by one by the projection variance inequality. Cauchy--Schwarz on the difference of squared norms gives $L^1$ convergence, using Theorem~\ref{t:rigid} for the original law.
+\end{proof}
+
+A physical width $W_N$ corresponds to $\delta_N=W_N/N$. A sufficient condition for stability is $W_N\gg N\epsilon_N^2$. For bounded fixed increments and $K=\lceil\log^2N\rceil$, the proven worst displacement bound gives stability for widths much larger than $\log^4 N$. The path theorem permits a signal over any \emph{fixed} width, with the cost depending on the desired precision. Neither result gives universal sharp constants for shrinking windows.
+
+\begin{corollary}[Size of the exceptional times]
+For any $a>0$ the subset of $[-T,T]$ where the square roots of the input and output connected form factors differ by at least $a$ has length at most $C_{T,\beta}\epsilon_N^2/a^2$.
+\end{corollary}
+\begin{proof}
+Apply the reverse triangle inequality at each time, then integrate the squared bound and use Markov's inequality.
+\end{proof}
+
+One may tune the answer at the time selected by an experimenter, even with a fixed uncertainty in that time. Under this small transport the entire macroscopic ramp cannot be replaced on a set of scaled times of positive limiting measure.
+
+\section{Open problems}\label{s:open}
+
+\begin{enumerate}
+\item Can the form factor at the Heisenberg time be changed within unitarily invariant ensembles with a single trace potential depending on $N$, keeping the expansion at every fixed order? Theorem~\ref{t:flow} moves all levels together along a velocity that depends on the whole configuration, and the pushforward of a one potential gas under this map has in general many body interactions; nothing in the construction can remove them.
+\item How many frequencies can be prescribed at once? Lemma~\ref{l:sample} controls the Gram matrix in the Hilbert--Schmidt norm, which forces $M=o(\sqrt N)$. A concentration bound in operator norm for determinantal inputs might allow $M$ of order $N$ divided by a logarithm, or show that the restriction is real.
+\item Does the rigidity of Theorem~\ref{t:rigid} hold for Pfaffian processes, such as the circular orthogonal and symplectic ensembles? The proof uses the inequality $K_N^2\le K_N$, which has no direct analogue for a matrix valued kernel.
+\item Is there a pair of laws as in Theorem~\ref{intro:detect} for which the lower bound $N^{3/2}$ is attained with forward evolution only? The protocol of Section~\ref{s:detect} uses the inverse evolution in one of its two reflections.
+\item Given a completion of the genus expansion of Jackiw--Teitelboim gravity by a determinantal process satisfying the hypotheses of Section~\ref{s:reg} near a bulk energy, the deformation gives another positive law with the same expansion there. Which completions satisfy these hypotheses uniformly enough? At the spectral edge the density vanishes, and the lower bound on the Gram matrix in Lemma~\ref{l:sample}, which uses a density bounded below, is the step that fails there.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source files and the compiled paper are at \url{https://github.com/yspennstate/thermal-amplitudes-heisenberg-time}. The Math Brain research memory used in the work is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs use no computer code and no numerical data.
+\end{sloppypar}
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the question, asked for the work and directed it. An OpenAI Codex agent (GPT-6) proposed the statements, searched the literature and wrote Sections~\ref{s:two}--\ref{s:clock}; a second Codex agent reviewed the spectral arguments. A Claude Sonnet 5.6 (Anthropic) agent then checked the proofs by hand, including the constants in the protocol of Section~\ref{s:detect}, searched the literature again, arranged the material as one paper and wrote the introduction and the open problems. A second Claude Sonnet 5.6 agent, separate from the writer, then checked the final text. No numerical computation, computer algebra or formal proof system enters any proof, and none was used to check them.
+
+The question of a plateau beyond the genus expansion, and the expansion itself, are due to Saad, Shenker and Stanford~\cite{SSS} and to the works on the plateau cited in the introduction. The lower bound on evolution time is the hybrid argument of Bennett, Bernstein, Brassard and Vazirani~\cite{BBBV}, the upper bound is the amplitude amplification of Brassard, H\o yer, Mosca and Tapp~\cite{BHMT}, and the facts used on determinantal processes and the circular unitary ensemble are classical~\cite{Soshnikov,Meckes}. The deformation with prescribed amplitudes and its cost, the window law, the separation of evolution times and the form of the rigidity theorem given here are, to our knowledge, new; the sine kernel limit of the form factor itself is classical. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{Cotler} J. S. Cotler, G. Gur-Ari, M. Hanada, J. Polchinski, P. Saad, S. H. Shenker, D. Stanford, A. Streicher and M. Tezuka, Black holes and random matrices, \emph{J. High Energy Phys.} 2017, 118. \href{https://arxiv.org/abs/1611.04650}{arXiv:1611.04650}.
+\bibitem{SSS} P. Saad, S. H. Shenker and D. Stanford, JT gravity as a matrix integral, 2019. \href{https://arxiv.org/abs/1903.11115}{arXiv:1903.11115}.
+\bibitem{Johnson} C. V. Johnson, Nonperturbative Jackiw--Teitelboim gravity, \emph{Phys. Rev. D} 101 (2020). \href{https://arxiv.org/abs/1912.03637}{arXiv:1912.03637}.
+\bibitem{SSYY} P. Saad, D. Stanford, Z. Yang and S. Yao, A convergent genus expansion for the plateau, 2022. \href{https://arxiv.org/abs/2210.11565}{arXiv:2210.11565}.
+\bibitem{OS} K. Okuyama and K. Sakai, Spectral form factor in the $\tau$-scaling limit, 2023. \href{https://arxiv.org/abs/2301.04773}{arXiv:2301.04773}.
+\bibitem{BKY} A. Blommaert, J. Kruthoff and S. Yao, An integrable road to a perturbative plateau, \emph{J. High Energy Phys.} 2023, 048. \href{https://arxiv.org/abs/2208.13795}{arXiv:2208.13795}.
+\bibitem{AS} A. Altland and J. Sonner, Late time physics of holographic quantum chaos, \emph{SciPost Phys.} 11 (2021), 034. \href{https://arxiv.org/abs/2008.02271}{arXiv:2008.02271}.
+\bibitem{BBBV} C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, Strengths and weaknesses of quantum computing, \emph{SIAM J. Comput.} 26 (1997), 1510--1523. \href{https://arxiv.org/abs/quant-ph/9701001}{arXiv:quant-ph/9701001}.
+\bibitem{BHMT} G. Brassard, P. H\o yer, M. Mosca and A. Tapp, Quantum amplitude amplification and estimation, \emph{Contemp. Math.} 305 (2002), 53--74. \href{https://arxiv.org/abs/quant-ph/0005055}{arXiv:quant-ph/0005055}.
+\bibitem{Gu} A. Gu, Y. Quek, S. Yelin, J. Eisert and L. Leone, Simulating quantum chaos without chaos, 2024. \href{https://arxiv.org/abs/2410.18196}{arXiv:2410.18196}.
+\bibitem{YS} Y. Shmalo, Filtered, finite-temperature, and multi-cut spectral form factors on the ramp and plateau for orthogonal polynomial ensembles, preprint, 2026, commit \texttt{dbe6034}. \url{https://github.com/yspennstate/filtered-sff-multicut-ramp-plateau}
+\bibitem{Soshnikov} A. Soshnikov, Determinantal random point fields, 2000. \href{https://arxiv.org/abs/math/0002099}{arXiv:math/0002099}.
+\bibitem{Meckes} E. S. Meckes, \emph{The Random Matrix Theory of the Classical Compact Groups}, Cambridge University Press, 2019.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$H$, $e^{itH}$ & Hermitian matrix drawn from one of the two laws; its evolution & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:laws]{p.~\pageref*{par:laws}}\\
+$\Theta(f)$ & bounded above and below by positive multiples of $f$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:theta]{p.~\pageref*{par:theta}}\\
+$E_1,E_2,\ldots$, $Z(z)$ & energy levels; the sum of $e^{-zE_i}$ & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:two]{p.~\pageref*{par:two}}\\
+$\mathcal K_{N,\beta}(t)$, $N$ & connected spectral form factor; density scale & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:two]{p.~\pageref*{par:two}}\\
+$\beta$, $t$, $\tau$ & inverse temperature; time; time divided by $N$ & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:two]{p.~\pageref*{par:two}}\\
+$\E$, $\Var$, $\Prob$, $\Tr$ & expectation, variance (of a complex variable, with the modulus), probability, trace & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:two]{p.~\pageref*{par:two}}\\
+$h$, $S_0$, $\kappa_p$, $Z_{g,p}$ & genus parameter, entropy constant, $p$th cumulant, coefficient of genus $g$ & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:genus]{p.~\pageref*{par:genus}}\\
+$U_N$, $\gamma$ & Haar unitary matrix; limit of $m_N/N$ & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:haar]{p.~\pageref*{par:haar}}\\
+$I=[a,b]$, $L$ & interval in which levels move; its length & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:interval]{p.~\pageref*{par:interval}}\\
+$x$, $y$, $n$ & configuration of moved levels before and after; their number & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:interval]{p.~\pageref*{par:interval}}\\
+$O$, $o$, $\asymp$ & order symbols as $N\to\infty$; a subscript names what the constant depends on & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:order]{p.~\pageref*{par:order}}\\
+$K$, $M$ & number of power sums preserved; number of frequencies prescribed & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:grid]{p.~\pageref*{par:grid}}\\
+$c_0$, $C_0$ & constants bounding $\Omega_N/N$ & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:grid]{p.~\pageref*{par:grid}}\\
+$\omega_j$, $\Omega_N$ & prescribed frequencies; the first of them & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:grid]{p.~\pageref*{par:grid}}\\
+$p_0,\ldots,p_{K-1}$, $P_j$, $f_j$, $F$ & Legendre polynomials on $I$, their primitives, oscillatory observables, the column of observables & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:obs]{p.~\pageref*{par:obs}}\\
+$V(x)$, $G(x)$ & matrix of derivatives of the observables; its Gram matrix divided by $N$ & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:gram]{p.~\pageref*{par:gram}}\\
+$A_K$, $B_K$ & row bound and variation bound & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:gram]{p.~\pageref*{par:gram}}\\
+$z_j$, $b_z$ & desired complex increments; the corresponding real vector & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:target]{p.~\pageref*{par:target}}\\
+$s$ & parameter of the deformation flow & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:flowtime]{p.~\pageref*{par:flowtime}}\\
+$W$, $D$ & $V/\sqrt N$; the constant matrix of differentiation & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:flowm]{p.~\pageref*{par:flowm}}\\
+$\norm{\cdot}_{\op}$, $\norm{\cdot}_{\HS}$ & operator and Hilbert--Schmidt norms & \hyperref[s:flow]{\S\ref*{s:flow}} & \hyperref[par:flowm]{p.~\pageref*{par:flowm}}\\
+$r_N$, $c_I$, $C_I$ & density of levels divided by $N$; its bounds & \hyperref[s:reg]{\S\ref*{s:reg}} & \hyperref[par:regular]{p.~\pageref*{par:regular}}\\
+$c$, $C$ & positive constants independent of $N$, whose values may change & \hyperref[s:reg]{\S\ref*{s:reg}} & \hyperref[par:regular]{p.~\pageref*{par:regular}}\\
+$\eta$ & exponent in $K=\lfloor N^\eta\rfloor$ & \hyperref[s:reg]{\S\ref*{s:reg}} & \hyperref[par:eta]{p.~\pageref*{par:eta}}\\
+$R_N$ & bound on the norm of the random target & \hyperref[s:reg]{\S\ref*{s:reg}} & \hyperref[par:budget]{p.~\pageref*{par:budget}}\\
+$B$, $T$ & one plus the largest $\abs E$ on $I$; largest $\abs u$ on the compact set & \hyperref[s:reg]{\S\ref*{s:reg}} & \hyperref[par:taylor]{p.~\pageref*{par:taylor}}\\
+$X_j$, $Y_j$ & centered normalized amplitude of the input; prescribed replacement & \hyperref[s:reg]{\S\ref*{s:reg}} & \hyperref[par:fluct]{p.~\pageref*{par:fluct}}\\
+$\Sigma$ & covariance of an added random increment & \hyperref[s:reg]{\S\ref*{s:reg}} & \hyperref[par:cov]{p.~\pageref*{par:cov}}\\
+CUE, $E_i$, $K_N(x,y)$ & circular unitary ensemble, its eigenangles in turns and its kernel & \hyperref[s:cue]{\S\ref*{s:cue}} & \hyperref[par:cue]{p.~\pageref*{par:cue}}\\
+$P$ & rank $N$ Fourier projection of that kernel & \hyperref[s:cue]{\S\ref*{s:cue}} & \hyperref[par:four]{p.~\pageref*{par:four}}\\
+$m_N$, $J$ & integers with $m_N/N$ convergent; fixed finite list of integer offsets & \hyperref[s:cue]{\S\ref*{s:cue}} & \hyperref[par:offsets]{p.~\pageref*{par:offsets}}\\
+$A$, $B$, $C$ & blocks of the Gram matrix for one frequency & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:blocks]{p.~\pageref*{par:blocks}}\\
+$v$ & solution of $Gv=b_z$ & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:vel]{p.~\pageref*{par:vel}}\\
+$H_0$, $H_1$ & coupled matrices of the two laws & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:pair]{p.~\pageref*{par:pair}}\\
+$z$, $\theta$ & target increment of modulus $64$ and its uniform phase & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:phase]{p.~\pageref*{par:phase}}\\
+$d_{\rm tr}$ & trace distance of two states & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:dist]{p.~\pageref*{par:dist}}\\
+$T$ & total evolution time allowed to the observer & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:dist]{p.~\pageref*{par:dist}}\\
+$\Phi$, $U$, $\xi$, $X$ & maximally entangled state, evolution for time $2\pi N$, evolved state, normalized trace & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:states]{p.~\pageref*{par:states}}\\
+$X_0$, $X_1$ & the two values of $X$ under the coupling & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:twox]{p.~\pageref*{par:twox}}\\
+$p_i(x)$, $Z_x(\beta)$ & thermal weights and partition function of the configuration $x$ & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:thermal]{p.~\pageref*{par:thermal}}\\
+$\delta$ & bound on the displacement of a level & \hyperref[s:detect]{\S\ref*{s:detect}} & \hyperref[par:thermal]{p.~\pageref*{par:thermal}}\\
+$\omega_N$, $m_N$, $u$ & carrier frequency, its integer index, frequency offset & \hyperref[s:path]{\S\ref*{s:path}} & \hyperref[par:carrier]{p.~\pageref*{par:carrier}}\\
+$S$, $X_N(u)$ & half width of the window; centered amplitude as a function of the offset & \hyperref[s:path]{\S\ref*{s:path}} & \hyperref[par:window]{p.~\pageref*{par:window}}\\
+$Y$, $X_N^{\rm out}$ & prescribed random function; output amplitude & \hyperref[s:path]{\S\ref*{s:path}} & \hyperref[par:out]{p.~\pageref*{par:out}}\\
+$g$, $T_\beta g$ & smooth compactly supported function and its transform & \hyperref[s:path]{\S\ref*{s:path}} & \hyperref[par:resp]{p.~\pageref*{par:resp}}\\
+$P$, $\Pi$, $v_N$ & polynomial evaluation matrix, projection on its range, velocity field & \hyperref[s:path]{\S\ref*{s:path}} & \hyperref[par:proj]{p.~\pageref*{par:proj}}\\
+$\eta$ & finite measure on $[-S,S]$ in the density argument & \hyperref[s:path]{\S\ref*{s:path}} & \hyperref[par:meas]{p.~\pageref*{par:meas}}\\
+$K_N$, $r_N$, $r$ & kernel of a determinantal process, its density divided by $N$, limit density & \hyperref[s:rigidity]{\S\ref*{s:rigidity}} & \hyperref[par:kernel]{p.~\pageref*{par:kernel}}\\
+$D_N$, $D$ & weighted total density and its limit & \hyperref[s:rigidity]{\S\ref*{s:rigidity}} & \hyperref[par:kernel]{p.~\pageref*{par:kernel}}\\
+$g_N$, $g$ & rescaled squared kernel and its limit & \hyperref[s:rigidity]{\S\ref*{s:rigidity}} & \hyperref[par:deficit]{p.~\pageref*{par:deficit}}\\
+$\rho_{1,N}$, $\rho_{2,N}$ & intensity and distinct pair measures & \hyperref[s:rigidity]{\S\ref*{s:rigidity}} & \hyperref[par:signed]{p.~\pageref*{par:signed}}\\
+$\lambda_N$, $\lambda$, $R(\tau)$, $\lambda_N^-$ & signed pair discrepancy, its limit, limit form factor, negative part & \hyperref[s:rigidity]{\S\ref*{s:rigidity}} & \hyperref[par:signed]{p.~\pageref*{par:signed}}\\
+$\epsilon_N$, $w_N$, $\delta_N$, $A$ & displacement in spacing units, time average density, its width, its height constant & \hyperref[s:clock]{\S\ref*{s:clock}} & \hyperref[par:avg]{p.~\pageref*{par:avg}}\\
+$T$ & half length of the window of scaled times & \hyperref[s:clock]{\S\ref*{s:clock}} & \hyperref[par:avg]{p.~\pageref*{par:avg}}\\
+$\chi$ & smooth cutoff function in the proof & \hyperref[s:clock]{\S\ref*{s:clock}} & \hyperref[par:cut]{p.~\pageref*{par:cut}}\\
+\end{longtable}\clearpage\endgroup
+\end{document}
